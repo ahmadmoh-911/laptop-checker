@@ -415,7 +415,7 @@ if (!D) {
     if (mods.length === 1) n.push('قطعة وحدة يعني <b>Single Channel</b>. لما تزيد قطعة بنفس السرعة، كرت الشاشة المدمج والأداء بيتحسنوا.');
     n.push('عدد الفتحات حسب الويندوز، وأحيانًا بيغلط. تأكد من CPU-Z تبويب SPD.');
     const t = mods.length ? '<table><tr><th>المكان</th><th>الحجم</th><th>السرعة</th><th>الشركة</th></tr>' + mods.map(m => `<tr><td>${val(m.slot||m.bank)}</td><td>${m.sizeGB} GB</td><td>${m.configuredSpeed||m.speed||'?'}</td><td>${val(m.manufacturer)}</td></tr>`).join('') + '</table>' : '';
-    part({icon:'ram', title:'الرام', level:lv, headline:`${g} GB · ${mods.length} ${mods.length===1?'قطعة':'قطع'}`, issue:iss,
+    part({icon:'ram', title:'الرام', level:lv, headline:`${g} جيجا · ${mods.length===1?'قطعة وحدة':mods.length===2?'قطعتين':mods.length+' قطع'}`, issue:iss,
       rows:[['المجموع', tot+' GB'], ['الفتحات', slots ? `${mods.length} مستعملة من ${slots}` : ''], ['أقصى سعة مدعومة', RM.maxCapacityGB ? RM.maxCapacityGB+' GB' : '']], notes:n, extra:t});
   }
 
